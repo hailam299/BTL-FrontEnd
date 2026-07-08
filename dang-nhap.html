@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập – BlogHub</title>
+  <meta name="description" content="Đăng nhập vào BlogHub để viết và quản lý bài viết của bạn." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-page">
+
+<div class="login-split">
+
+  <!-- ── Minh họa bên trái ── -->
+  <div class="login-illustration" style="background-image:url('assets/images/login-illustration.png');background-size:cover;background-position:center;">
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+
+    <div class="login-illustration-content">
+      <div class="login-brand-logo animate-float">
+        <i class="bi bi-journals"></i>
+      </div>
+      <h2 class="login-illustration-title">
+        Chào mừng đến với<br />BlogHub
+      </h2>
+      <p class="login-illustration-subtitle">
+        Nền tảng viết blog hiện đại – chia sẻ ý tưởng, câu chuyện và kiến thức với hàng nghìn độc giả.
+      </p>
+
+      <div class="login-features">
+        <div class="login-feature-item">
+          <div class="login-feature-icon"><i class="bi bi-pencil-square"></i></div>
+          <span class="login-feature-text">Viết và đăng bài ngay lập tức</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="login-feature-icon"><i class="bi bi-bar-chart-line"></i></div>
+          <span class="login-feature-text">Bảng phân tích thống kê nội dung</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="login-feature-icon"><i class="bi bi-chat-dots"></i></div>
+          <span class="login-feature-text">Quản lý bình luận và tương tác</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="login-feature-icon"><i class="bi bi-shield-check"></i></div>
+          <span class="login-feature-text">Bảo mật, riêng tư và luôn sẵn sàng</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;background:rgba(255,255,255,0.1);border-radius:var(--radius-xl);padding:1.25rem;border:1px solid rgba(255,255,255,0.15);">
+        <p style="color:rgba(255,255,255,0.9);font-size:0.875rem;font-style:italic;margin-bottom:0.75rem;">
+          "BlogHub hoàn toàn thay đổi cách tôi chia sẻ kiến thức lập trình. Bảng quản trị rất trực quan và dễ dùng."
+        </p>
+        <div class="d-flex align-items-center gap-2">
+          <div class="avatar-placeholder avatar-sm" style="font-size:0.75rem;">NV</div>
+          <div>
+            <div style="font-size:0.8125rem;font-weight:600;color:white;">Nguyễn Văn An</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.6);">Lập trình viên cao cấp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Form bên phải ── -->
+  <div class="login-form-panel">
+    <div class="login-form-container">
+
+      <a href="index.html" class="btn-ghost-custom mb-4 ps-0" style="font-size:0.875rem;">
+        <i class="bi bi-arrow-left"></i> Về trang chủ BlogHub
+      </a>
+
+      <div class="login-form-header">
+        <h1 class="login-form-title" id="authTitle">Đăng nhập tài khoản</h1>
+        <p class="login-form-subtitle" id="authSubtitle">Chào mừng trở lại! Nhập thông tin để tiếp tục.</p>
+      </div>
+
+      <div class="auth-help-box">
+        <i class="bi bi-info-circle me-1"></i>
+        <strong>Admin:</strong> <code>admin@bloghub.com</code> / <code>admin123</code>.
+        Tài khoản đăng ký mới sẽ là <code>user</code>, không vào được khu vực quản trị.
+      </div>
+
+      <div id="authAlertContainer"></div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="form-group">
+          <label class="form-label-custom" for="loginEmail">Địa chỉ Email</label>
+          <div class="input-wrapper-icon">
+            <i class="bi bi-envelope input-icon-left"></i>
+            <input type="email" class="form-control-custom input-with-icon"
+                   id="loginEmail" name="email"
+                   placeholder="email@của-bạn.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label-custom" for="loginPassword">Mật khẩu</label>
+          <div class="password-input-wrapper">
+            <i class="bi bi-lock input-icon-left" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;"></i>
+            <input type="password" class="form-control-custom input-with-icon"
+                   id="loginPassword" name="password"
+                   placeholder="Tối thiểu 6 ký tự" autocomplete="current-password" />
+            <button type="button" class="password-toggle" id="passwordToggle">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe" />
+            <label class="form-check-label" for="rememberMe">Ghi nhớ đăng nhập</label>
+          </div>
+          <a href="#" class="forgot-link">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
+          <i class="bi bi-box-arrow-in-right"></i>
+          Đăng nhập
+        </button>
+      </form>
+
+      <form id="registerForm" class="d-none" novalidate>
+        <div class="form-group">
+          <label class="form-label-custom" for="registerName">Họ tên</label>
+          <div class="input-wrapper-icon">
+            <i class="bi bi-person input-icon-left"></i>
+            <input type="text" class="form-control-custom input-with-icon"
+                   id="registerName" name="name"
+                   placeholder="Nguyễn Văn A" autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label-custom" for="registerEmail">Địa chỉ Email</label>
+          <div class="input-wrapper-icon">
+            <i class="bi bi-envelope input-icon-left"></i>
+            <input type="email" class="form-control-custom input-with-icon"
+                   id="registerEmail" name="email"
+                   placeholder="email@của-bạn.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label-custom" for="registerPassword">Mật khẩu</label>
+          <div class="password-input-wrapper">
+            <i class="bi bi-lock input-icon-left" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;"></i>
+            <input type="password" class="form-control-custom input-with-icon"
+                   id="registerPassword" name="password"
+                   placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-password-toggle="registerPassword">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label-custom" for="registerConfirmPassword">Nhập lại mật khẩu</label>
+          <div class="password-input-wrapper">
+            <i class="bi bi-shield-lock input-icon-left" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;"></i>
+            <input type="password" class="form-control-custom input-with-icon"
+                   id="registerConfirmPassword" name="confirmPassword"
+                   placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-password-toggle="registerConfirmPassword">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="registerSubmitBtn">
+          <i class="bi bi-person-plus"></i>
+          Đăng ký
+        </button>
+      </form>
+
+      <div class="auth-switch-link" id="loginSwitch">
+        Chưa có tài khoản?
+        <a href="#" id="showRegisterLink">Đăng ký</a>
+      </div>
+      <div class="auth-switch-link d-none" id="registerSwitch">
+        Đã có tài khoản?
+        <a href="#" id="showLoginLink">Đăng nhập</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils/constants.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/utils/formatters.js"></script>
+<script src="js/utils/validators.js"></script>
+<script src="js/api/api.js"></script>
+<script src="js/api/users.api.js"></script>
+<script src="js/api/posts.api.js"></script>
+<script src="js/api/comments.api.js"></script>
+<script src="js/api/tags.api.js"></script>
+<script src="js/components/toast.js"></script>
+<script src="js/components/loader.js"></script>
+<script src="js/components/pagination.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/components/cards.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/login.js"></script>
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('bloghub_theme') === 'dark' ? 'dark' : 'light');
+</script>
+</body>
+</html>

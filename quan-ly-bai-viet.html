@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý bài viết – BlogHub Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/posts.css" />
+  <link rel="stylesheet" href="css/pages/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="admin-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar-custom" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark"><i class="bi bi-journals"></i></div>
+      <span class="sidebar-logo-text">BlogHub</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Chính</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Bảng điều khiển</a>
+      <a href="index.html" class="sidebar-link"><i class="bi bi-house"></i> Xem trang web</a>
+      <a href="dang-bai.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Bài viết mới</a>
+      <div class="sidebar-section-label">Nội dung</div>
+      <a href="quan-ly-bai-viet.html" class="sidebar-link active"><i class="bi bi-file-earmark-text"></i> Quản lý bài viết</a>
+      <a href="quan-ly-binh-luan.html" class="sidebar-link"><i class="bi bi-chat-dots"></i> Bình luận</a>
+      <a href="quan-ly-tags.html" class="sidebar-link"><i class="bi bi-tags"></i> Thẻ</a>
+      <div class="sidebar-section-label">Tài khoản</div>
+      <a href="ho-so.html" class="sidebar-link"><i class="bi bi-person"></i> Hồ sơ</a>
+      <button class="sidebar-link w-100 text-start" style="background:none;border:none;cursor:pointer;" id="sidebarThemeToggle"><i class="bi bi-moon-fill"></i> Chế độ tối</button>
+      <button class="sidebar-link w-100 text-start text-danger" style="background:none;border:none;cursor:pointer;" onclick="BlogHubLogout()"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar-placeholder avatar-sm" id="sidebarUserAvatar" style="font-size:0.75rem;">A</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebarUserName">Admin</div>
+          <div class="sidebar-user-role" id="sidebarUserRole">Quản trị viên</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="admin-content">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-search">
+        <div class="search-input-wrapper">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" class="search-input" id="postsSearch" placeholder="Tìm kiếm bài viết..." />
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-fill"></i></button>
+        <a href="dang-bai.html" class="btn-primary-custom" style="font-size:0.8125rem;padding:0.5rem 1rem;"><i class="bi bi-plus"></i> Bài viết mới</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Quản lý bài viết</h1>
+          <p class="page-header-subtitle">
+            <span id="totalPostsCount">—</span> tổng số ·
+            <span id="publishedCount">—</span> đã đăng ·
+            <span id="draftsCount">—</span> nháp
+          </p>
+        </div>
+        <a href="dang-bai.html" class="btn-primary-custom" id="addPostBtn">
+          <i class="bi bi-plus-circle"></i> Bài viết mới
+        </a>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="post-status-filter">
+          <button class="status-filter-btn active" data-status-filter="all">Tất cả</button>
+          <button class="status-filter-btn" data-status-filter="published">Đã đăng</button>
+          <button class="status-filter-btn" data-status-filter="draft">Nháp</button>
+          <button class="status-filter-btn" data-status-filter="archived">Lưu trữ</button>
+        </div>
+        <div class="ms-auto d-flex gap-2">
+          <select class="filter-select" id="sortSelect">
+            <option value="newest">Mới nhất</option>
+            <option value="oldest">Cũ nhất</option>
+            <option value="views">Nhiều lượt xem nhất</option>
+            <option value="likes">Nhiều lượt thích nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="posts-table-wrapper">
+        <div class="table-responsive">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th style="width:60px;">Ảnh</th>
+                <th>Tiêu đề & Trích dẫn</th>
+                <th>Trạng thái</th>
+                <th>Ngày</th>
+                <th>Thống kê</th>
+                <th style="width:120px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="postsTbody">
+              <tr><td colspan="6" class="text-center py-5"><div class="spinner-custom mx-auto"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div id="postsPagination"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Edit Post Modal -->
+<div class="modal fade" id="editPostModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-pencil me-2" style="color:var(--color-primary);"></i>Chỉnh sửa bài viết</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editPostForm" novalidate>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editTitle">Tiêu đề *</label>
+            <input type="text" class="form-control-custom" id="editTitle" name="title" placeholder="Tiêu đề bài viết" />
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editExcerpt">Trích dẫn</label>
+            <textarea class="form-control-custom" id="editExcerpt" name="excerpt" rows="3" style="resize:vertical;"></textarea>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label-custom" for="editStatus">Trạng thái</label>
+              <select class="form-control-custom" id="editStatus" name="status">
+                <option value="published">Đã đăng</option>
+                <option value="draft">Nháp</option>
+                <option value="archived">Lưu trữ</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom" for="editTags">Thẻ (phân cách bằng dấu phẩy)</label>
+              <input type="text" class="form-control-custom" id="editTags" name="tags" placeholder="JavaScript, CSS, Design" />
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editImage">URL Ảnh bìa</label>
+            <input type="url" class="form-control-custom" id="editImage" name="image" placeholder="https://..." />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" form="editPostForm" class="btn-primary-custom">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils/constants.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/utils/formatters.js"></script>
+<script src="js/utils/validators.js"></script>
+<script src="js/api/api.js"></script>
+<script src="js/api/posts.api.js"></script>
+<script src="js/api/comments.api.js"></script>
+<script src="js/api/tags.api.js"></script>
+<script src="js/components/toast.js"></script>
+<script src="js/components/loader.js"></script>
+<script src="js/components/pagination.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/components/cards.js"></script>
+<script src="js/components/navbar.js"></script>
+<script src="js/components/sidebar.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/manage-posts.js"></script>
+</body>
+</html>

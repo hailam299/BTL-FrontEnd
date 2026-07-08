@@ -1,0 +1,56 @@
+/* ============================================================
+   BLOGHUB - CREATE POST PAGE STYLES
+   ============================================================ */
+.create-post-layout { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+.create-post-main { background: var(--bg-white); border-radius: var(--radius-xl); border: 1px solid var(--border-light); padding: 2rem; box-shadow: var(--shadow-sm); }
+.create-post-sidebar { position: sticky; top: calc(var(--navbar-height) + 1.5rem); }
+.create-post-sidebar-card { background: var(--bg-white); border-radius: var(--radius-xl); border: 1px solid var(--border-light); padding: 1.25rem; box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; }
+.create-post-sidebar-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--text-primary); margin-bottom: 1rem; }
+
+.post-title-input {
+  width: 100%; border: none; outline: none;
+  font-size: 1.875rem; font-weight: var(--font-weight-extrabold);
+  color: var(--text-primary); font-family: var(--font-family);
+  padding: 0 0 0.875rem; border-bottom: 2px solid var(--border-light);
+  background: transparent; transition: border-color var(--transition-fast); resize: none;
+}
+.post-title-input:focus { border-bottom-color: var(--color-primary); }
+.post-title-input::placeholder { color: var(--text-tertiary); font-weight: var(--font-weight-normal); }
+
+.thumbnail-upload-area {
+  border: 2px dashed var(--border-medium); border-radius: var(--radius-xl);
+  padding: 2rem; text-align: center; cursor: pointer;
+  transition: all var(--transition-base); background: var(--bg-secondary);
+}
+.thumbnail-upload-area:hover, .thumbnail-upload-area.drag-over { border-color: var(--color-primary); background: var(--color-primary-50); }
+.thumbnail-preview-img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); }
+
+.tags-selector { display: flex; flex-wrap: wrap; gap: 0.375rem; min-height: 44px; padding: 0.5rem; border: 1.5px solid var(--border-light); border-radius: var(--radius-lg); cursor: text; }
+.tags-selector:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+.tag-selected { display: inline-flex; align-items: center; gap: 0.25rem; background: var(--color-primary-50); color: var(--color-primary); border: 1px solid var(--color-primary-100); padding: 0.125rem 0.5rem 0.125rem 0.625rem; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); }
+.tag-remove { background: none; border: none; cursor: pointer; color: var(--color-primary); display: flex; align-items: center; padding: 0; opacity: 0.6; }
+.tag-remove:hover { opacity: 1; }
+.tags-input { border: none; outline: none; font-size: var(--font-size-sm); color: var(--text-primary); font-family: var(--font-family); flex: 1; min-width: 80px; background: transparent; }
+
+.char-counter { text-align: right; font-size: var(--font-size-xs); color: var(--text-tertiary); margin-top: 0.25rem; }
+.char-counter.near-limit { color: var(--color-accent-orange); }
+.char-counter.at-limit { color: var(--color-accent-red); }
+
+.preview-toggle-btn { display: flex; gap: 0; border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; }
+.preview-toggle-option { padding: 0.375rem 0.875rem; font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); cursor: pointer; transition: all var(--transition-fast); border: none; background: var(--bg-white); color: var(--text-secondary); }
+.preview-toggle-option.active { background: var(--color-primary); color: white; }
+
+.post-content-textarea {
+  width: 100%; min-height: 400px; padding: 1.25rem;
+  border: 1.5px solid var(--border-light); border-radius: var(--radius-lg);
+  font-size: 1rem; line-height: 1.8; font-family: var(--font-family);
+  color: var(--text-primary); resize: vertical; background: var(--bg-white);
+  transition: all var(--transition-base);
+}
+.post-content-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); outline: none; }
+.post-preview { min-height: 400px; padding: 1.25rem; border: 1.5px solid var(--border-light); border-radius: var(--radius-lg); background: var(--bg-secondary); }
+
+@media (max-width: 991px) {
+  .create-post-layout { grid-template-columns: 1fr; }
+  .create-post-sidebar { position: static; }
+}

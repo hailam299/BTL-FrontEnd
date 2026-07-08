@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ – BlogHub</title>
+  <meta name="description" content="Quản lý hồ sơ, bài viết và hoạt động trên BlogHub của bạn." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/profile.css?v=6" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-journals me-1"></i>BlogHub</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav mx-auto gap-2" style="font-size:0.9rem;">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#postsSection"><i class="bi bi-grid me-1"></i>Bài viết</a></li>
+        <li class="nav-item d-none" data-auth="admin"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-1"></i>Bảng điều khiển</a></li>
+        <li class="nav-item d-none" data-auth="admin"><a class="nav-link" href="quan-ly-bai-viet.html"><i class="bi bi-file-earmark-text me-1"></i>Q.Lý Bài Viết</a></li>
+        <li class="nav-item d-none" data-auth="admin"><a class="nav-link" href="quan-ly-binh-luan.html"><i class="bi bi-chat-dots me-1"></i>Bình luận</a></li>
+        <li class="nav-item d-none" data-auth="admin"><a class="nav-link" href="quan-ly-tags.html"><i class="bi bi-tags me-1"></i>Thẻ</a></li>
+        <li class="nav-item"><a class="nav-link active" href="ho-so.html"><i class="bi bi-person me-1"></i>Hồ sơ</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-fill"></i></button>
+        <a href="dang-nhap.html" class="btn-ghost-custom" data-auth="guest">Đăng nhập</a>
+        <div data-auth="user" class="d-flex gap-2" style="display:none!important;">
+          <a href="dang-bai.html" class="btn-ghost-custom"><i class="bi bi-pencil-square"></i> Viết bài</a>
+          <button class="btn-ghost-custom" onclick="BlogHubLogout()"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile Hero -->
+<div class="profile-hero">
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-avatar-wrapper">
+        <img src="" alt="Ảnh đại diện" class="profile-avatar" id="profileAvatar">
+        <div class="profile-avatar-edit" onclick="Modal.show('editProfileModal')" title="Đổi ảnh đại diện">
+          <i class="bi bi-pencil"></i>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <div class="profile-title-row">
+          <h1 class="profile-name" id="profileName">Đang tải...</h1>
+          <span class="profile-role-badge" id="profileRoleBadge">—</span>
+        </div>
+        <p class="profile-bio" id="profileBio">—</p>
+        <div class="profile-meta">
+          <span class="profile-meta-item"><i class="bi bi-envelope"></i> <span id="profileEmail">—</span></span>
+          <span class="profile-meta-item"><i class="bi bi-calendar3"></i> <span id="profileJoined">—</span></span>
+          <span class="profile-meta-item"><i class="bi bi-shield-check"></i> <span id="profileRoleText">—</span></span>
+        </div>
+        <div class="profile-stats">
+          <div>
+            <div class="profile-stat-value" id="statPostCount">—</div>
+            <div class="profile-stat-label">Bài viết</div>
+          </div>
+          <div>
+            <div class="profile-stat-value" id="statViewCount">—</div>
+            <div class="profile-stat-label">Lượt xem</div>
+          </div>
+          <div>
+            <div class="profile-stat-value" id="statLikeCount">—</div>
+            <div class="profile-stat-label">Lượt thích</div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+          <i class="bi bi-pencil"></i> Chỉnh sửa hồ sơ
+        </button>
+        <a href="dashboard.html" class="btn-outline-custom d-none" data-auth="admin">
+          <i class="bi bi-speedometer2"></i> Bảng điều khiển
+        </a>
+        <button type="button" class="profile-logout-btn" onclick="BlogHubLogout()">
+          <i class="bi bi-box-arrow-right"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Content -->
+<div class="container py-4">
+  <div class="profile-overview-grid">
+    <div class="profile-info-panel">
+      <div class="profile-panel-title"><i class="bi bi-stars"></i> Tổng quan</div>
+      <div class="profile-summary-text" id="profileSummary">Đang chuẩn bị hồ sơ...</div>
+      <div class="profile-chip-list" id="profileChips"></div>
+    </div>
+    <div class="profile-info-panel">
+      <div class="profile-panel-title"><i class="bi bi-lightning-charge"></i> Lối tắt</div>
+      <div class="profile-shortcuts">
+        <a href="index.html#postsSection" class="profile-shortcut"><i class="bi bi-grid"></i><span>Đọc bài mới</span></a>
+        <a href="dang-bai.html" class="profile-shortcut"><i class="bi bi-pencil-square"></i><span>Viết bài</span></a>
+        <a href="dashboard.html" class="profile-shortcut d-none" data-auth="admin"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <button type="button" class="profile-shortcut danger" onclick="BlogHubLogout()"><i class="bi bi-box-arrow-right"></i><span>Đăng xuất</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="profile-nav">
+    <a class="profile-nav-tab active" data-tab="posts" href="#"><i class="bi bi-file-earmark-text"></i> Bài viết</a>
+    <a class="profile-nav-tab" data-tab="activity" href="#"><i class="bi bi-activity"></i> Hoạt động</a>
+    <a class="profile-nav-tab" data-tab="about" href="#"><i class="bi bi-person"></i> Giới thiệu</a>
+  </div>
+
+  <!-- Tab: Posts -->
+  <div class="profile-tab-content" id="tab-posts">
+    <div class="profile-section-head">
+      <div>
+        <h5>Bài viết của bạn</h5>
+        <p id="postsSectionHint">Những bài viết gắn với tài khoản hiện tại.</p>
+      </div>
+      <a href="dang-bai.html" class="btn-primary-custom"><i class="bi bi-plus"></i> Bài mới</a>
+    </div>
+    <div id="userPosts">
+      <div class="text-center py-5"><div class="spinner-custom mx-auto"></div></div>
+    </div>
+  </div>
+
+  <!-- Tab: Activity -->
+  <div class="profile-tab-content d-none" id="tab-activity">
+    <div class="row">
+      <div class="col-lg-8">
+        <h5 style="font-weight:700;margin-bottom:1.5rem;">Hoạt động gần đây</h5>
+        <div id="activityTimeline"></div>
+      </div>
+      <div class="col-lg-4">
+        <div class="widget">
+          <div class="widget-title"><i class="bi bi-bar-chart"></i> Thống kê</div>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between">
+              <span style="font-size:0.875rem;color:var(--text-secondary);">Tổng bài viết</span>
+              <span style="font-weight:700;" id="statPostCount2">—</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span style="font-size:0.875rem;color:var(--text-secondary);">Tổng lượt xem</span>
+              <span style="font-weight:700;" id="statViewCount2">—</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span style="font-size:0.875rem;color:var(--text-secondary);">Tổng lượt thích</span>
+              <span style="font-weight:700;" id="statLikeCount2">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-info-panel mt-3">
+          <div class="profile-panel-title"><i class="bi bi-award"></i> Thành tựu</div>
+          <div id="profileAchievements" class="achievement-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: About -->
+  <div class="profile-tab-content d-none" id="tab-about">
+    <div class="col-lg-8">
+      <div class="card-custom p-4">
+        <h5 style="font-weight:700;margin-bottom:1.25rem;">Về tôi</h5>
+        <p style="color:var(--text-secondary);" id="aboutBio">Chưa có thông tin giới thiệu.</p>
+        <hr>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-envelope" style="color:var(--color-primary);width:20px;"></i>
+            <span style="font-size:0.875rem;" id="aboutEmail">—</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check" style="color:var(--color-accent-green);width:20px;"></i>
+            <span style="font-size:0.875rem;" id="aboutRole">—</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-clock-history" style="color:var(--color-primary);width:20px;"></i>
+            <span style="font-size:0.875rem;" id="aboutStatus">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 mt-3 mt-lg-0">
+      <div class="profile-info-panel">
+        <div class="profile-panel-title"><i class="bi bi-person-check"></i> Tài khoản</div>
+        <div class="profile-account-list">
+          <div class="profile-account-row">
+            <span>Phiên đăng nhập</span>
+            <strong>Đang hoạt động</strong>
+          </div>
+          <div class="profile-account-row">
+            <span>Quyền truy cập</span>
+            <strong id="aboutRoleCard">—</strong>
+          </div>
+          <div class="profile-account-row">
+            <span>MockAPI posts</span>
+            <strong id="aboutPostSync">Sẵn sàng</strong>
+          </div>
+        </div>
+        <button type="button" class="profile-logout-wide" onclick="BlogHubLogout()">
+          <i class="bi bi-box-arrow-right"></i> Đăng xuất tài khoản
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="scrollToTop"><i class="bi bi-arrow-up"></i></button>
+
+<footer class="footer-custom mt-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <a class="footer-brand" href="index.html"><i class="bi bi-journals me-1"></i>BlogHub</a>
+      <p style="font-size:0.8125rem;color:var(--text-tertiary);margin:0;">© 2025 BlogHub. Đã đăng ký bản quyền.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-person-gear me-2" style="color:var(--color-primary);"></i>Chỉnh sửa hồ sơ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editProfileForm" novalidate>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editName">Họ và Tên</label>
+            <input type="text" class="form-control-custom" id="editName" name="name" placeholder="Tên của bạn" />
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editBio">Giới thiệu</label>
+            <textarea class="form-control-custom" id="editBio" name="bio" rows="3" placeholder="Kể cho độc giả nghe về bạn..." style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label-custom" for="editAvatar">URL Ảnh đại diện</label>
+            <input type="url" class="form-control-custom" id="editAvatar" name="avatar" placeholder="https://example.com/avatar.jpg" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" form="editProfileForm" class="btn-primary-custom">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils/constants.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/utils/formatters.js"></script>
+<script src="js/utils/validators.js"></script>
+<script src="js/api/api.js"></script>
+<script src="js/api/posts.api.js"></script>
+<script src="js/api/comments.api.js"></script>
+<script src="js/api/tags.api.js"></script>
+<script src="js/components/toast.js"></script>
+<script src="js/components/loader.js"></script>
+<script src="js/components/pagination.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/components/cards.js"></script>
+<script src="js/components/navbar.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/profile.js?v=6"></script>
+</body>
+</html>

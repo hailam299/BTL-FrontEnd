@@ -1,0 +1,11 @@
+/* ============================================================
+   BLOGHUB - MANAGE COMMENTS PAGE STYLES
+   ============================================================ */
+.comment-row-pending { background: #FFFBEB !important; }
+.comment-row-approved { background: #F0FDF4 !important; }
+.comment-row-rejected { background: #FEF2F2 !important; }
+.comment-content-cell { max-width: 320px; font-size: var(--font-size-sm); color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.comment-status-badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.625rem; border-radius: var(--radius-full); font-size: 0.6875rem; font-weight: var(--font-weight-semibold); }
+.comment-status-pending { background: #FEF3C7; color: #92400E; }
+.comment-status-approved { background: #D1FAE5; color: #065F46; }
+.comment-status-rejected { background: #FEE2E2; color: #991B1B; }
